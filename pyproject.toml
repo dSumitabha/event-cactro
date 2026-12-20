@@ -1,0 +1,30 @@
+[project]
+name = "event-cactro"
+version = "0.1.0"
+description = "Modular monolith backend for Event Management (FastAPI + PyMongo + PyJWT + Argon2)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.168.3",
+    "uvicorn>=0.58.0",
+    "pymongo>=4.20.3",
+    "dnspython>=2.9.2",
+    "pyjwt>=2.15.1",
+    "pwdlib[argon2]>=0.4.2",
+    "python-dotenv>=1.2.4",
+    "email-validator>=2.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.29.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

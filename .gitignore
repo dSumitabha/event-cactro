@@ -1,0 +1,19 @@
+# Python / FastAPI
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables (contains secrets & DB credentials)
+.env
+.env.local
+
+# Load test generated reports
+loadtests/*.html
+loadtests/*.json
+loadtests/*.csv
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
