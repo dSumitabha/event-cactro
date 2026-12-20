@@ -10,7 +10,7 @@ __pycache__/
 
 # Load test generated reports
 loadtests/*.html
-loadtests/*.json
+loadtests/*.md
 loadtests/*.csv
 
 # IDE / OS
