@@ -1,0 +1,383 @@
+{
+  "generated_at": "2026-12-20T11:09:51.639219+00:00",
+  "base_url": "http://127.0.0.1:8000",
+  "levels": [
+    50,
+    100,
+    200,
+    500,
+    1000
+  ],
+  "seats_per_level": 10,
+  "customers_per_level": 10,
+  "req_timeout": "30s",
+  "max_duration": "120s",
+  "max_stable_concurrency_vus": 500,
+  "breaking_point": {
+    "vus": 1000,
+    "reasons": [
+      "1000/1000 client request timeouts at 30s (error_code 1050)",
+      "uvicorn hit OSError: [Errno 24] Too many open files (71,229 errors; server soft RLIMIT_NOFILE=1024)",
+      "10 ghost bookings committed in MongoDB despite all 1000 client requests timing out"
+    ]
+  },
+  "results": [
+    {
+      "vus": 50,
+      "run_id": "50-1797764846",
+      "event_id": "6b27b6ef124ae3f9f7bf6132",
+      "started_at": "2026-12-20T11:07:26.905471+00:00",
+      "wall_elapsed_sec": 11.21,
+      "k6_exit_code": 0,
+      "summary_file": "loadtests/stress_summary_50.json",
+      "raw_file": "loadtests/stress_raw_50.json",
+      "seats": 10,
+      "customer_count": 10,
+      "bookings_created_201": 10,
+      "bookings_rejected_409": 40,
+      "http_429": 0,
+      "http_5xx": 0,
+      "http_timeouts": 0,
+      "http_conn_errors": 0,
+      "http_other_errors": 0,
+      "total_unexpected_errors": 0,
+      "completed_iterations": 50,
+      "dropped_iterations": 0,
+      "overall_http_reqs": 63,
+      "overall_rps": 5.98,
+      "race_duration_ms": null,
+      "booking_throughput_rps_teardown": 0.0,
+      "booking_throughput_rps_raw": 32.17,
+      "booking_window_sec_raw": 1.554,
+      "booking_status_counts": {
+        "201": 10,
+        "409": 40
+      },
+      "booking_error_codes": {
+        "1409": 40
+      },
+      "booking_latency_ms": {
+        "min": 2972.05,
+        "avg": 3772.21,
+        "med": 3763.74,
+        "p90": 4133.38,
+        "p95": 4164.53,
+        "p99": 4511.52,
+        "max": 4514.4
+      },
+      "db_verification": {
+        "event_found": true,
+        "total_seats": 10,
+        "available_seats": 0,
+        "booking_docs_count": 10,
+        "sum_booked_seats": 10,
+        "unique_users_booked": 7,
+        "duplicate_booking_users_count": 3,
+        "duplicate_bookings_breakdown": {
+          "cust-2": 2,
+          "cust-4": 2,
+          "cust-5": 2
+        },
+        "oversold": false,
+        "seat_mismatch": false,
+        "cleanup": {
+          "deleted_bookings": 10,
+          "deleted_events": 1,
+          "deleted_users": 11
+        }
+      },
+      "server_healthy_after": true,
+      "server_health_after_code": 200,
+      "server_health_after_error": null,
+      "setup_error": null,
+      "effective_booking_rps": 32.17
+    },
+    {
+      "vus": 100,
+      "run_id": "100-1797764863",
+      "event_id": "6b27b700124ae3f9f7bf6148",
+      "started_at": "2026-12-20T11:07:43.651993+00:00",
+      "wall_elapsed_sec": 11.16,
+      "k6_exit_code": 0,
+      "summary_file": "loadtests/stress_summary_100.json",
+      "raw_file": "loadtests/stress_raw_100.json",
+      "seats": 10,
+      "customer_count": 10,
+      "bookings_created_201": 10,
+      "bookings_rejected_409": 90,
+      "http_429": 0,
+      "http_5xx": 0,
+      "http_timeouts": 0,
+      "http_conn_errors": 0,
+      "http_other_errors": 0,
+      "total_unexpected_errors": 0,
+      "completed_iterations": 100,
+      "dropped_iterations": 0,
+      "overall_http_reqs": 113,
+      "overall_rps": 10.75,
+      "race_duration_ms": null,
+      "booking_throughput_rps_teardown": 0.0,
+      "booking_throughput_rps_raw": 42.32,
+      "booking_window_sec_raw": 2.363,
+      "booking_status_counts": {
+        "409": 90,
+        "201": 10
+      },
+      "booking_error_codes": {
+        "1409": 90
+      },
+      "booking_latency_ms": {
+        "min": 1630.0,
+        "avg": 2591.41,
+        "med": 2718.26,
+        "p90": 3102.33,
+        "p95": 3657.41,
+        "p99": 3956.19,
+        "max": 3971.53
+      },
+      "db_verification": {
+        "event_found": true,
+        "total_seats": 10,
+        "available_seats": 0,
+        "booking_docs_count": 10,
+        "sum_booked_seats": 10,
+        "unique_users_booked": 7,
+        "duplicate_booking_users_count": 2,
+        "duplicate_bookings_breakdown": {
+          "cust-1": 3,
+          "cust-5": 2
+        },
+        "oversold": false,
+        "seat_mismatch": false,
+        "cleanup": {
+          "deleted_bookings": 10,
+          "deleted_events": 1,
+          "deleted_users": 11
+        }
+      },
+      "server_healthy_after": true,
+      "server_health_after_code": 200,
+      "server_health_after_error": null,
+      "setup_error": null,
+      "effective_booking_rps": 42.32
+    },
+    {
+      "vus": 200,
+      "run_id": "200-1797764879",
+      "event_id": "6b27b711124ae3f9f7bf615e",
+      "started_at": "2026-12-20T11:07:59.919651+00:00",
+      "wall_elapsed_sec": 13.81,
+      "k6_exit_code": 0,
+      "summary_file": "loadtests/stress_summary_200.json",
+      "raw_file": "loadtests/stress_raw_200.json",
+      "seats": 10,
+      "customer_count": 10,
+      "bookings_created_201": 10,
+      "bookings_rejected_409": 190,
+      "http_429": 0,
+      "http_5xx": 0,
+      "http_timeouts": 0,
+      "http_conn_errors": 0,
+      "http_other_errors": 0,
+      "total_unexpected_errors": 0,
+      "completed_iterations": 200,
+      "dropped_iterations": 0,
+      "overall_http_reqs": 213,
+      "overall_rps": 16.44,
+      "race_duration_ms": null,
+      "booking_throughput_rps_teardown": 0.0,
+      "booking_throughput_rps_raw": 59.39,
+      "booking_window_sec_raw": 3.368,
+      "booking_status_counts": {
+        "409": 190,
+        "201": 10
+      },
+      "booking_error_codes": {
+        "1409": 190
+      },
+      "booking_latency_ms": {
+        "min": 2424.86,
+        "avg": 4285.33,
+        "med": 4460.7,
+        "p90": 5572.18,
+        "p95": 5683.88,
+        "p99": 5689.23,
+        "max": 5760.36
+      },
+      "db_verification": {
+        "event_found": true,
+        "total_seats": 10,
+        "available_seats": 0,
+        "booking_docs_count": 10,
+        "sum_booked_seats": 10,
+        "unique_users_booked": 7,
+        "duplicate_booking_users_count": 2,
+        "duplicate_bookings_breakdown": {
+          "cust-4": 2,
+          "cust-6": 3
+        },
+        "oversold": false,
+        "seat_mismatch": false,
+        "cleanup": {
+          "deleted_bookings": 10,
+          "deleted_events": 1,
+          "deleted_users": 11
+        }
+      },
+      "server_healthy_after": true,
+      "server_health_after_code": 200,
+      "server_health_after_error": null,
+      "setup_error": null,
+      "effective_booking_rps": 59.39
+    },
+    {
+      "vus": 500,
+      "run_id": "500-1797764898",
+      "event_id": "6b27b723124ae3f9f7bf6174",
+      "started_at": "2026-12-20T11:08:18.906276+00:00",
+      "wall_elapsed_sec": 20.05,
+      "k6_exit_code": 0,
+      "summary_file": "loadtests/stress_summary_500.json",
+      "raw_file": "loadtests/stress_raw_500.json",
+      "seats": 10,
+      "customer_count": 10,
+      "bookings_created_201": 10,
+      "bookings_rejected_409": 490,
+      "http_429": 0,
+      "http_5xx": 0,
+      "http_timeouts": 0,
+      "http_conn_errors": 0,
+      "http_other_errors": 0,
+      "total_unexpected_errors": 0,
+      "completed_iterations": 500,
+      "dropped_iterations": 0,
+      "overall_http_reqs": 513,
+      "overall_rps": 26.76,
+      "race_duration_ms": null,
+      "booking_throughput_rps_teardown": 0.0,
+      "booking_throughput_rps_raw": 57.92,
+      "booking_window_sec_raw": 8.632,
+      "booking_status_counts": {
+        "409": 490,
+        "201": 10
+      },
+      "booking_error_codes": {
+        "1409": 490
+      },
+      "booking_latency_ms": {
+        "min": 5175.23,
+        "avg": 9710.67,
+        "med": 9868.06,
+        "p90": 12758.74,
+        "p95": 12921.69,
+        "p99": 13605.11,
+        "max": 13662.32
+      },
+      "db_verification": {
+        "event_found": true,
+        "total_seats": 10,
+        "available_seats": 0,
+        "booking_docs_count": 10,
+        "sum_booked_seats": 10,
+        "unique_users_booked": 9,
+        "duplicate_booking_users_count": 1,
+        "duplicate_bookings_breakdown": {
+          "cust-2": 2
+        },
+        "oversold": false,
+        "seat_mismatch": false,
+        "cleanup": {
+          "deleted_bookings": 10,
+          "deleted_events": 1,
+          "deleted_users": 11
+        }
+      },
+      "server_healthy_after": true,
+      "server_health_after_code": 200,
+      "server_health_after_error": null,
+      "setup_error": null,
+      "effective_booking_rps": 57.92
+    },
+    {
+      "vus": 1000,
+      "run_id": "1000-1797764924",
+      "event_id": "6b27b73d124ae3f9f7bf618a",
+      "started_at": "2026-12-20T11:08:44.129448+00:00",
+      "wall_elapsed_sec": 67.06,
+      "k6_exit_code": 99,
+      "summary_file": "loadtests/stress_summary_1000.json",
+      "raw_file": "loadtests/stress_raw_1000.json",
+      "seats": 10,
+      "customer_count": 10,
+      "bookings_created_201": 0,
+      "bookings_rejected_409": 0,
+      "http_429": 0,
+      "http_5xx": 0,
+      "http_timeouts": 1000,
+      "http_conn_errors": 0,
+      "http_other_errors": 0,
+      "total_unexpected_errors": 1000,
+      "completed_iterations": 1000,
+      "dropped_iterations": 0,
+      "overall_http_reqs": 1013,
+      "overall_rps": 15.46,
+      "race_duration_ms": null,
+      "booking_throughput_rps_teardown": 0.0,
+      "booking_throughput_rps_raw": 2394.41,
+      "booking_window_sec_raw": 0.418,
+      "booking_status_counts": {
+        "0": 1000
+      },
+      "booking_error_codes": {
+        "1050": 1000
+      },
+      "booking_latency_ms": {
+        "min": 29797.1,
+        "avg": 30000.8,
+        "med": 29982.06,
+        "p90": 30087.17,
+        "p95": 30136.19,
+        "p99": 30143.81,
+        "max": 30167.4
+      },
+      "db_verification": {
+        "event_found": true,
+        "total_seats": 10,
+        "available_seats": 0,
+        "booking_docs_count": 10,
+        "sum_booked_seats": 10,
+        "unique_users_booked": 4,
+        "duplicate_booking_users_count": 3,
+        "duplicate_bookings_breakdown": {
+          "cust-0": 3,
+          "cust-2": 3,
+          "cust-7": 3
+        },
+        "oversold": false,
+        "seat_mismatch": false,
+        "cleanup": {
+          "deleted_bookings": 10,
+          "deleted_events": 1,
+          "deleted_users": 11
+        }
+      },
+      "server_healthy_after": true,
+      "server_health_after_code": 200,
+      "server_health_after_error": null,
+      "setup_error": null,
+      "effective_booking_rps": 0.0,
+      "note": "booking_throughput_rps_raw reflects 1000 timeout events emitted over 0.418s, not completed requests."
+    }
+  ],
+  "server_fd_soft_limit": 1024,
+  "server_fd_hard_limit": 524288,
+  "server_too_many_open_files_errors": 71229,
+  "degradation_onset_vus": 500,
+  "peak_throughput_vus": 200,
+  "peak_throughput_rps": 59.39,
+  "cleanup_verified_remaining": {
+    "events": 0,
+    "bookings": 0,
+    "users": 0
+  }
+}
